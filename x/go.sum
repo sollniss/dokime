@@ -5,6 +5,14 @@ github.com/andybalholm/cascadia v1.3.3/go.mod h1:xNd9bqTn98Ln4DwST8/nG+H0yuB8Hmg
 github.com/brianvoe/gofakeit/v7 v7.15.0 h1:kGLYAWN8tnmxq2PelKVK6zwpM7kMxdz9SGPH31mFkNs=
 github.com/brianvoe/gofakeit/v7 v7.15.0/go.mod h1:QXuPeBw164PJCzCUZVmgpgHJ3Llj49jSLVkKPMtxtxA=
 github.com/google/go-cmp v0.6.0/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
+github.com/sollniss/dokime v0.1.0 h1:oF9SAKIlFZ7yPlaTJP+w44TKg+VFfPA5PhCFeCORQzI=
+github.com/sollniss/dokime v0.1.0/go.mod h1:5zPmCY0CoEl/7jYPaSHLEcHs85JzvplYKv7HCwcKxGE=
+github.com/sollniss/dokime/x/fake v0.1.0 h1:WXFQTlDufqK6dT9TTW1k1p9y2Gaog8BJN0WoXvFNUKg=
+github.com/sollniss/dokime/x/fake v0.1.0/go.mod h1:8s3BOv+g0IqRUKIzHMrj33Xk2FFtDDIZ8SLCjWEh9LE=
+github.com/sollniss/dokime/x/htmlq v0.1.0 h1:qRiSMi+WJFRO35pCgV3QhU9/bF1sgBmCRqYHNqPaMGo=
+github.com/sollniss/dokime/x/htmlq v0.1.0/go.mod h1:k9lVn+t3iJ5PnOs30bJZPDN2+3iWp97WMN6ZHb2KXrA=
+github.com/sollniss/dokime/x/jsonq v0.1.0 h1:ryBSURD6IQQdnOI30u5Bk/+vNHQ9qwq+lPmqQHpcK0w=
+github.com/sollniss/dokime/x/jsonq v0.1.0/go.mod h1:3K1t/u+cNq+GMjycXjmAzrPQrzNIxAcdYj+gPRCv1eE=
 github.com/tidwall/gjson v1.19.0 h1:xwxm7n691Uf3u5OFjzngavjGTh55KX5q/9w9xHW88JU=
 github.com/tidwall/gjson v1.19.0/go.mod h1:V37/opeE/JbLUOfH0QTXiNez2l0RUjYUhpT4szFQAfc=
 github.com/tidwall/match v1.1.1 h1:+Ho715JplO36QYgwN9PGYNhgZvoUSc9X2c80KVTi+GA=

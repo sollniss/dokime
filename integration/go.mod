@@ -12,7 +12,7 @@ require (
 	github.com/lib/pq v1.12.3
 	github.com/pganalyze/pg_query_go/v6 v6.2.5
 	github.com/redis/go-redis/v9 v9.23.0
-	github.com/sollniss/dokime v0.0.0
+	github.com/sollniss/dokime v0.1.0
 	github.com/sollniss/dokime/x/containers v0.0.0-00010101000000-000000000000
 	github.com/sollniss/dokime/x/mailenv v0.0.0-00010101000000-000000000000
 	github.com/sollniss/dokime/x/mysqlstore v0.0.0-00010101000000-000000000000
@@ -73,7 +73,7 @@ require (
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/shirou/gopsutil/v4 v4.26.3 // indirect
 	github.com/sirupsen/logrus v1.9.4 // indirect
-	github.com/sollniss/dokime/x/htmlq v0.0.0-00010101000000-000000000000 // indirect
+	github.com/sollniss/dokime/x/htmlq v0.1.0 // indirect
 	github.com/stretchr/testify v1.12.1 // indirect
 	github.com/testcontainers/testcontainers-go/modules/postgres v0.42.0 // indirect
 	github.com/tetratelabs/wazero v1.12.0 // indirect

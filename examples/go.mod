@@ -13,13 +13,13 @@ require (
 	github.com/PuerkitoBio/goquery v1.12.0
 	github.com/coder/websocket v1.8.15
 	github.com/gkampitakis/go-snaps v0.5.25
-	github.com/sollniss/dokime v0.0.0
+	github.com/sollniss/dokime v0.1.0
 	github.com/sollniss/dokime/x v0.0.0-00010101000000-000000000000
-	github.com/sollniss/dokime/x/fake v0.0.0-00010101000000-000000000000
+	github.com/sollniss/dokime/x/fake v0.1.0
 	github.com/sollniss/dokime/x/grpcenv v0.0.0-00010101000000-000000000000
-	github.com/sollniss/dokime/x/htmlq v0.0.0-00010101000000-000000000000
+	github.com/sollniss/dokime/x/htmlq v0.1.0
 	github.com/sollniss/dokime/x/httpexpect v0.0.0-00010101000000-000000000000
-	github.com/sollniss/dokime/x/jsonq v0.0.0-00010101000000-000000000000
+	github.com/sollniss/dokime/x/jsonq v0.1.0
 	github.com/sollniss/dokime/x/mailenv v0.0.0-00010101000000-000000000000
 	github.com/sollniss/dokime/x/websocket v0.0.0-00010101000000-000000000000
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa
