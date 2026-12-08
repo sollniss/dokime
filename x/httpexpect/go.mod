@@ -2,11 +2,9 @@ module github.com/sollniss/dokime/x/httpexpect
 
 go 1.27.0
 
-replace github.com/sollniss/dokime => ../../
-
 require (
 	github.com/gavv/httpexpect/v2 v2.17.0
-	github.com/sollniss/dokime v0.0.0-00010101000000-000000000000
+	github.com/sollniss/dokime v0.1.0
 )
 
 require (

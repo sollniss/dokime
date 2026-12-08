@@ -2,12 +2,10 @@ module github.com/sollniss/dokime/x/toxiproxy
 
 go 1.27.0
 
-replace github.com/sollniss/dokime => ../../
-
 require (
 	github.com/Shopify/toxiproxy/v2 v2.12.0
 	github.com/rs/zerolog v1.33.0
-	github.com/sollniss/dokime v0.0.0-00010101000000-000000000000
+	github.com/sollniss/dokime v0.1.0
 )
 
 require (
