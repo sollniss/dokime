@@ -1,0 +1,20 @@
+// user.proto is the users service of the README examples. The examples use
+// the code that protoc-gen-go and protoc-gen-go-grpc generate from it. Run
+// go generate in this directory after a change.
+syntax = "proto3";
+
+package userpb;
+
+option go_package = "github.com/sollniss/dokime/examples/internal/userpb";
+
+service UserService {
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message GetUserResponse {
+  string name = 1;
+}

@@ -1,0 +1,174 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  test:
+    desc: Run all tests in every module
+    cmds:
+      - task: test-unit
+      - task: test-integration
+
+  test-unit:
+    desc: Run the tests of every module except integration
+    cmds:
+      # Discovered rather than listed, so a new module is covered the moment it
+      # has a go.mod. Excludes dotdirs, which is where devenv puts GOPATH.
+      - cmd: |
+          set -e
+          for f in $(find . -name go.mod -not -path './.*' -not -path '*/vendor/*' -not -path ./integration/go.mod | sort); do
+            dir=$(dirname "$f")
+            echo "==> $dir"
+            go test -C "$dir" ./...
+          done
+
+  test-integration:
+    desc: Run the integration tests against real databases (needs Docker)
+    cmds:
+      - go test -C integration ./...
+
+  test-allocs:
+    desc: Run the allocation limits of the hot paths
+    cmds:
+      - go test -tags allocs -run '^TestAllocs_' -count=1 -v .
+
+  bench:
+    desc: Run the benchmarks (tests with the bench build tag) in benchstat format
+    cmds:
+      # The go command prints the output of a test that passes only in local
+      # directory mode, so each directory runs on its own. Compare 2 runs with
+      # benchstat old.txt new.txt.
+      - cmd: |
+          set -e
+          for f in $(grep -rl --include='*_test.go' -x '//go:build bench' . | grep -v '/\.' | sort); do
+            dir=$(dirname "$f")
+            echo "==> $dir"
+            go test -C "$dir" -tags bench -run '^TestBench_' -count {{.COUNT | default 6}}
+          done
+
+  lint:
+    desc: Run go vet and golangci-lint in every module
+    cmds:
+      # Discovered rather than listed, so a new module is covered the moment it
+      # has a go.mod. Excludes dotdirs, which is where devenv puts GOPATH.
+      - cmd: |
+          set -e
+          for f in $(find . -name go.mod -not -path './.*' -not -path '*/vendor/*' | sort); do
+            dir=$(dirname "$f")
+            echo "==> $dir"
+            go vet -C "$dir" ./...
+            (cd "$dir" && golangci-lint run)
+          done
+
+  fmt:
+    desc: Run the formatter in every module
+    cmds:
+      - cmd: |
+          set -e
+          for f in $(find . -name go.mod -not -path './.*' -not -path '*/vendor/*' | sort); do
+            dir=$(dirname "$f")
+            (cd "$dir" && golangci-lint fmt)
+          done
+
+  work:
+    desc: Create a local go.work that lists every module, for cross-module edits
+    cmds:
+      - cmd: |
+          set -e
+          rm -f go.work
+          go work init $(find . -name go.mod -not -path './.*' -not -path '*/vendor/*' -exec dirname {} \; | sort)
+
+  release:
+    desc: Check everything, then tag every published module with VERSION, e.g. task release VERSION=v0.2.0 (does not push)
+    requires:
+      vars: [VERSION]
+    cmds:
+      - cmd: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "release: the working copy has changes; commit or move them first" >&2
+            exit 1
+          fi
+      - task: ci
+      - bash scripts/release.sh {{.VERSION}}
+
+  ci:
+    desc: Run every CI check one after another, stopping at the first failure
+    cmds:
+      - task: check-tidy
+      - task: check-docs
+      - task: lint
+      - task: test
+      - task: test-allocs
+
+  check-tidy:
+    desc: Verify that go.mod and go.sum are tidy in every module, without writing (CI gate for tidy)
+    cmds:
+      # Every module is checked before the task fails, so one run reports all
+      # untidy modules.
+      - cmd: |
+          status=0
+          for f in $(find . -name go.mod -not -path './.*' -not -path '*/vendor/*' | sort); do
+            dir=$(dirname "$f")
+            go mod tidy -C "$dir" -diff || { echo "go mod tidy changes $dir"; status=1; }
+          done
+          exit $status
+
+  tidy:
+    desc: Run go mod tidy on all modules
+    cmds:
+      - cmd: |
+          set -e
+          for f in $(find . -name go.mod -not -path './.*' -not -path '*/vendor/*' | sort); do
+            go mod tidy -C "$(dirname "$f")"
+          done
+
+  sync-readme:
+    desc: Sync code snippets into README.md and the guide in docs/ via mdsync
+    cmds:
+      - mdsync README.md docs/*.md
+
+  sync-docs:
+    desc: Sync Example blocks in godoc comments from \#example regions in test files via godocsync
+    cmds:
+      # Discovered rather than listed, so a new module is covered the moment it
+      # has a go.mod. Excludes dotdirs, which is where devenv puts GOPATH.
+      - cmd: |
+          set -e
+          for f in $(find . -name go.mod -not -path './.*' -not -path '*/vendor/*' | sort); do
+            (cd "$(dirname "$f")" && godocsync -fix ./...)
+          done
+
+  check-docs:
+    desc: Verify docs are in sync without writing (CI gate for sync-docs + sync-readme)
+    cmds:
+      # godocsync exits non-zero when any doc code block has drifted. Every
+      # module is checked before the task fails, so one run reports all drift.
+      - cmd: |
+          status=0
+          for f in $(find . -name go.mod -not -path './.*' -not -path '*/vendor/*' | sort); do
+            dir=$(dirname "$f")
+            (cd "$dir" && godocsync -max-width 53 ./...) || { echo "godocsync failed in $dir"; status=1; }
+          done
+          exit $status
+      # mdsync has no check mode. Sync a scratch copy and diff it; from: paths
+      # resolve against the working directory, so the copies can live outside the repo.
+      - cmd: |
+          set -e
+          dir="$TMPDIR/dokime-md-check"
+          rm -rf "$dir" && mkdir -p "$dir/docs"
+          trap 'rm -rf "$dir"' EXIT
+          files="README.md $(ls docs/*.md)"
+          for f in $files; do cp "$f" "$dir/$f"; done
+          (for f in $files; do echo "$dir/$f"; done) | xargs mdsync
+          for f in $files; do diff -u "$f" "$dir/$f"; done
+    env:
+      TMPDIR:
+        sh: printf %s "${TMPDIR:-/tmp}"
+
+  clean:
+    desc: Clean build artifacts
+    cmds:
+      - go clean -cache -testcache

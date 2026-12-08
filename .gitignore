@@ -1,0 +1,9 @@
+.*
+!.gitignore
+!.github/
+!.golangci.yml
+!.envrc
+
+# local Go workspace, created by task work
+go.work
+go.work.sum

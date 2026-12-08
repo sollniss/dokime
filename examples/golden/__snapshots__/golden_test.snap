@@ -1,0 +1,15 @@
+
+[TestVerifyUser_Golden - 1]
+{
+ "email": "alice@example.com",
+ "id": "<Any value>",
+ "name": "alice",
+ "verified": true
+}
+---
+
+[TestVerifyUser_Golden - 2]
+{
+ "email": "alice@example.com"
+}
+---
